@@ -223,9 +223,29 @@ class SGADO:
             if len(notas) == 3 and alumno.programa().calcularAprobacion(notas):
                 self.colaCertificados.append(alumno)
 
+        separador = "=" * 41
         with open("certificados_pendientes.txt", "w", encoding="utf-8") as f:
-            for al in self.colaCertificados:
-                f.write(f"{al.cedula()},{al.nombreCompleto()},{al.correoElectronico()},{al.programa().nombrePrograma()}\n")
+            f.write(f"{separador}\n")
+            f.write("REPORTE DE CERTIFICADOS PENDIENTES\n")
+            f.write(f"{separador}\n")
+            f.write(f"Total de graduandos en cola: {len(self.colaCertificados)}\n")
+
+            for idx, al in enumerate(self.colaCertificados, start=1):
+                programa_nombre = al.programa().nombrePrograma()
+                promedio = round(al.programa().calcularPromedio(al.notas()), 1)
+
+                if programa_nombre == "Bootcamp":
+                    estatus = "APROBADO (Cumple regla de ninguna nota < 14)"
+                else:
+                    estatus = "APROBADO"
+
+                f.write(f"{idx}. [{al.cedula()}] {al.nombreCompleto()}\n")
+                f.write(f"- Programa: {programa_nombre}\n")
+                f.write(f"- Promedio Final: {promedio}\n")
+                f.write(f"- Estatus: {estatus}\n")
+
+            f.write(f"{separador}\n")
+            f.write("* Fin del reporte - Generado por SGA-DO *\n")
 
         print("Cola de certificados generada correctamente.")
         print(f"Total de alumnos aprobados en cola: {len(self.colaCertificados)}")
