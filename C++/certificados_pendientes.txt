@@ -1,0 +1,10 @@
+=========================================
+REPORTE DE CERTIFICADOS PENDIENTES
+=========================================
+Total de graduandos en cola: 1
+1. [V111] Ana Her
+- Programa: Diplomado
+- Promedio Final: 19.0
+- Estatus: APROBADO
+=========================================
+* Fin del reporte - Generado por SGA-DO *
